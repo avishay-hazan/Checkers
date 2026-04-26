@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <title>Checkers Game</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="homepage">
+        <div class="options" id="game-mode-select">
+            <h1>
+                welcome to Checkers!
+            </h1>
+            <button class="play_AI" onclick="players = 1;bulid_board()">Play AI</button>
+            <button class="play_local" onclick="players = 2;bulid_board()">Play Local</button>
+        </div>
+    </div>
+
+    <div class="board"></div>
+        <div id="win-popup" class="win-popup">
+            <div class="win-box">
+                <h1 id="winner-text"></h1>
+                <button class="restart-btn" id="restartBtn">
+                    Play Again
+                </button>
+            </div>
+        </div>
+
+        <script src="checkers.js"></script>
+        <script>
+            document.getElementById("restartBtn").addEventListener("click", function () {
+                location.reload();
+            });
+
+
+        </script>
+</body>
+</html>
