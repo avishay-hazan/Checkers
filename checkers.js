@@ -1,7 +1,6 @@
 ﻿let players, board, turn, from_square;
 let undo_array = [];
-const AI = 7;
-
+let AI = 7;
 
 function bulid_board() {
     document.querySelector(".homepage").style.display = "none";
@@ -180,12 +179,17 @@ function is_game_over() {
             }
         }
     }
+    if (red_count + black_count < 12 && AI != 5) {
+            AI = 5;
+    }
 
     if (!is_moves) return turn == 2 ? 1 : 2;
+    if (red_count == 0) return 1; // שחור ניצח
+    if (black_count == 0) return 2; // אדום ניצח
+    if (red_count == 1 && black_count == 1)
+        return 0;//תיקו
 
-    if (red_count == black_count) return 0;
-    if (red_count == 0) return 1;
-    return 2;
+    return -1;
 }
 
 function show_winner(player) {
@@ -204,12 +208,30 @@ function evaluate_board() {
 
     for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
-            if (board[r][c]) {
-                score += (board[r][c] % 2 == turn % 2 ? 1 : -1) * (board[r][c] < 3 ? 1 : 2);
-            }
-        }
-    }                                  
 
+            let piece = board[r][c];
+            if (!piece) continue;
+
+            let value = (piece < 3 ? 1 : 2); 
+
+            if (piece < 3) {
+                if (piece % 2 == 0)
+                    value += (7 - r) * 0.1;
+                else
+                    value += r * 0.1;
+            }
+
+            if (r >= 2 && r <= 5 && c >= 2 && c <= 5) {
+                value += 0.2;
+            }
+
+            if (c == 0 || c == 7) {
+                value += 0.1;
+            }
+
+            score += (piece % 2 == turn % 2 ? value : -value);
+        }
+    }
     return score;
 }
 
